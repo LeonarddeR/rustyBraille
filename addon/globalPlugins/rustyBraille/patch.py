@@ -59,7 +59,7 @@ def showError(message: str) -> None:
 	:param message: The text of the dialog.
 	"""
 	# Translators: Title of the dialog that reports a louis-rs failure.
-	MessageDialog(None, message, _("Rusty Braille"), DialogType.ERROR).ShowModal()  # ty: ignore[missing-argument]
+	MessageDialog(None, message, _("Rusty Braille"), DialogType.ERROR).ShowModal()
 
 
 def compileFailureMessage(tables: Sequence[str], backward: bool) -> str:

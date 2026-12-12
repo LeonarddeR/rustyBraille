@@ -23,7 +23,7 @@ hooks = [
       "master"
     ]
   },
-  { id = "check-added-large-files", exclude = "^wheels/" },
+  { id = "check-added-large-files" },
   { id = "check-case-conflict" },
   { id = "check-merge-conflict" },
   {
@@ -88,7 +88,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.16.4"
+rev = "v0.17.7"
 hooks = [
   {
     id = "ruff",

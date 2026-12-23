@@ -33,7 +33,7 @@ Issues = "https://github.com/LeonarddeR/rustyBraille/issues"
 [dependency-groups]
 # Bundled into the add-on by scripts/copyLouisPy.py
 addon = [
-	"louis-py==0.2.0",
+	"louis-py==0.3.0",
 ]
 # Build add-on
 build = [

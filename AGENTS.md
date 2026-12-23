@@ -46,7 +46,7 @@ Everything lives in one package, `addon/globalPlugins/rustyBraille/`:
 
 At the vendored revision louis-rs looks tables and `include` lines up only in the directories louis-py is handed as `search_path=`, for includes at any depth. That differs from NVDA's resolver, which looks next to the including table first, and is by design: a table next to a custom table replaces a built-in include of the same name (see the readme's "Differences from liblouis").
 
-louis-rs applies the `COMPBRL_AT_CURSOR` and `PARTIAL_TRANS` modes NVDA relies on, and the `NO_UNDEFINED` mode the add-on adds to back-translation. Undefined characters in forward translation still come out differently from liblouis around the escape. A `context` rule writes an undefined character before its `[` as itself ([louis-rs #122](https://github.com/liblouis/louis-rs/issues/122)), as in the German detailed tables. `unicodeToCells` then turns that character into a wrong cell, without an error or a fallback to liblouis. The add-on deliberately does not work around it; the fix belongs in louis-rs.
+louis-rs applies the `COMPBRL_AT_CURSOR` and `PARTIAL_TRANS` modes NVDA relies on, and the `NO_UNDEFINED` mode the add-on adds to back-translation. Undefined characters in forward translation still come out differently from liblouis around the escape.
 
 A table can fail to compile with `louis_py.TableCompileError` (a rule refers to something no rule defines, such as the base character of a `base` rule) as well as `TableParseError`; both derive from `louis_py.LouisError`. The patch falls back to liblouis on every compile failure it can recover from and remembers it until the next configuration reset. A `LouisError` is logged as one line with the table errors, anything else with a traceback.
 

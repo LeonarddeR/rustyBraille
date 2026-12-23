@@ -23,7 +23,7 @@ jobs:
       uses: actions/checkout@v7
     - name: Prepare NVDA source for ty
       id: nvda
-      uses: LeonarddeR/prepare-nvda-source@4f9e3b5321987e9db1cbb7c778bfff951629fa28
+      uses: bramd/prepare-nvda-source@0dd8d6a26e0fd4de62f66e630aac993e99f3dce0 # v2.0.1
       with:
         nvda-ref: master
         path: ../nvda
